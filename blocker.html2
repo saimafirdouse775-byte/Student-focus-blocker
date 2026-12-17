@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Student Dashboard</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #162436;
+  margin: 0;
+  padding: 20px;
+  text-align: center;
+}
+
+.card {
+  background: white;
+  max-width: 450px;
+  margin: 50px auto;
+  padding: 30px;
+  border-radius: 15px;
+}
+
+h1 {
+  color: #24364d;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: #24364d;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+#timer {
+  font-size: 35px;
+  font-weight: bold;
+  color: #24364d;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Student Dashboard</h1>
+
+<h3 id="welcome"></h3>
+
+<p>Welcome to your study space!</p>
+
+<h2>Focus Timer</h2>
+
+<div id="timer">25:00</div>
+
+<button onclick="startTimer()">Start Focus</button>
+
+<button onclick="stopTimer()">Stop Focus</button>
+
+<button onclick="logout()">Logout</button>
+
+</div>
+
+<script>
+
+let student = localStorage.getItem("studentName");
+
+if (!student) {
+  window.location.href = "index.html";
+} else {
+  document.getElementById("welcome").innerText =
+    "Hello, " + student + "!";
+}
+
+let seconds = 1500;
+let interval = null;
+
+function updateTimer() {
+  let minutes = Math.floor(seconds / 60);
+  let remaining = seconds % 60;
+
+  document.getElementById("timer").innerText =
+    String(minutes).padStart(2, "0") + ":" +
+    String(remaining).padStart(2, "0");
+}
+
+function startTimer() {
+  if (interval !== null) return;
+
+  interval = setInterval(function() {
+    if (seconds > 0) {
+      seconds--;
+      updateTimer();
+    } else {
+      stopTimer();
+      alert("Great job! Focus session completed.");
+    }
+  }, 1000);
+}
+
+function stopTimer() {
+  clearInterval(interval);
+  interval = null;
+}
+
+function logout() {
+  stopTimer();
+  localStorage.removeItem("studentName");
+  window.location.href = "index.html";
+}
+
+</script>
+
+</body>
+</html>
