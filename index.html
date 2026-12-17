@@ -3,6 +3,7 @@
 <html>
 <head>
 <title>Student Focus Blocker</title>
+
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
 <style>
@@ -26,7 +27,7 @@ body {
   padding: 30px;
   border-radius: 18px;
   width: 100%;
-  max-width: 370px;
+  max-width: 500px;
   text-align: center;
 }
 
@@ -54,27 +55,22 @@ button {
   color: white;
   border: none;
   border-radius: 8px;
-font-size: 16px;
-
+  font-size: 16px;
+  cursor: pointer;
 }
 
 #message {
-
-color: green;
-
-margin-top: 15px;
-
+  color: green;
+  margin-top: 15px;
 }
-
 </style>
-
 </head>
 
 <body>
 
 <div class="login-box">
 
-<h1> Student Focus Blocker</h1>
+<h1>Student Focus Blocker</h1>
 
 <p>Stay Focused. Stay Safe. Build Your Future.</p>
 
@@ -83,18 +79,14 @@ margin-top: 15px;
 <form id="loginForm">
 
 <input type="text" id="student"
-
-placeholder="Enter Student Name"
-
-required>
+placeholder="Enter Student Name" required>
 
 <input type="email" id="email"
-
 placeholder="Enter Email" required>
 
 <input type="password" id="password"
-
 placeholder="Enter Password" required>
+
 <button type="submit">Login</button>
 
 </form>
@@ -105,38 +97,22 @@ placeholder="Enter Password" required>
 
 <script>
 
-document.getElementById("loginForm")
+document.getElementById("loginForm").addEventListener("submit", function(event) {
 
-.addEventListener("submit",
+  event.preventDefault();
 
-function login() {
-
-  let name = document.getElementById("name").value.trim();
-  let email = document.getElementById("email").value.trim();
+  let name = document.getElementById("student").value;
+  let email = document.getElementById("email").value;
   let password = document.getElementById("password").value;
 
-  if (name === "" || email === "" || password === "") {
-    alert("Please enter all details");
-    return;
-  }
+  document.getElementById("message").innerText =
+    "Welcome " + name + "! Stay focused on your studies.";
 
-  if (!email.includes("@")) {
-    alert("Enter a valid email");
-    return;
-  }
+  document.getElementById("loginForm").style.display = "none";
 
-  document.getElementById("welcome").innerText =
-    "Welcome " + name + "!";
+});
 
-  document.getElementById("login").style.display = "none";
-  document.getElementById("dashboard").style.display = "block";
-}
-document.getElementById("message").inn erHTML = "Welcome + student + "! Stay focused on your studies."; });
-<button type="button" class="login-btn" onclick="login()">
-Login
-</button>
 </script>
 
 </body>
-
 </html>
