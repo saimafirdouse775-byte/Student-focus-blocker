@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safe Study Search</title>
+  <style>
+    body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f4f4f9; margin: 0; }
+    .box { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 320px; text-align: center; }
+    input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
+    button { width: 100%; padding: 10px; background: #007bff; color: white; border: none; border-radius: 4px; cursor: pointer; font-size: 16px; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>Safe Study Video Search</h2>
+    <input type="text" id="searchQuery" placeholder="Enter study topic...">
+    <button onclick="checkAndSearch()">Search Videos</button>
+    <p id="warning" style="color: red; font-size: 14px;"></p>
+  </div>
+
+  <script>
+    const blockedWords = ["lust", "love", "romance", "romantic", "hot", "adult", "movie", "song", "crush", "kiss"];
+
+    function checkAndSearch() {
+      const query = document.getElementById('searchQuery').value.trim().toLowerCase();
+      if (!query) return;
+
+      const isBlocked = blockedWords.some(word => query.includes(word));
+
+      if (isBlocked) {
+        document.getElementById('warning').innerText = "Blocked: Distracting video search is not allowed!";
+      } else {
+        document.getElementById('warning').innerText = "";
+        window.open("https://youtube.com" + encodeURIComponent(query), "_blank");
+      }
+    }
+  </script>
+</body>
+</html>
