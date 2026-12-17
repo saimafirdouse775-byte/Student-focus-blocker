@@ -32,10 +32,12 @@
         document.getElementById('warning').innerText = "Blocked: Distracting video search is not allowed!";
       } else {
         document.getElementById('warning').innerText = "";
-window.open("https://youtube.com" + encodeURIComponent(query), "_blank");
-
+        const base = "https://youtube.com";
+        const path = "/results?search_query=";
+        window.open(base + path + encodeURIComponent(query), "_blank");
       }
     }
   </script>
 </body>
 </html>
+
