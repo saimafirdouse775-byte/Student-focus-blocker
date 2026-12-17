@@ -109,14 +109,28 @@ document.getElementById("loginForm")
 
 .addEventListener("submit",
 
-function (event) {
+function login() {
 
-event.preventDefault();
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let password = document.getElementById("password").value;
 
-let student =
+  if (name === "" || email === "" || password === "") {
+    alert("Please enter all details");
+    return;
+  }
 
-document.getElementById("student").val ue;
+  if (!email.includes("@")) {
+    alert("Enter a valid email");
+    return;
+  }
 
+  document.getElementById("welcome").innerText =
+    "Welcome " + name + "!";
+
+  document.getElementById("login").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+}
 document.getElementById("message").inn erHTML = "Welcome + student + "! Stay focused on your studies."; });
 <button type="button" class="login-btn" onclick="login()">
 Login
