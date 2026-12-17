@@ -1,35 +1,109 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Student Focus Login</title>
-  <style>
-    body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f4f4f9; }
-    .login-box { background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1); width: 300px; }
-    input { width: 100%; padding: 10px; margin: 10px 0; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; }
-    button { width: 100%; padding: 10px; background: #28a745; color: white; border: none; border-radius: 4px; cursor: pointer; }
-  </style>
-</head>
-<body>
-  <div class="login-box">
-    <h2>Student Login</h2>
-    <input type="text" id="username" placeholder="Student ID or Email" required>
-    <input type="password" id="password" placeholder="Password" required>
-    <button onclick="login()">Login</button>
-    <p id="msg" style="color:red; font-size:14px;"></p>
-  </div>
 
-  <script>
-    function login() {
-      const user = document.getElementById('username').value;
-      const pass = document.getElementById('password').value;
-      if (user === "student" && pass === "1234") {
-        window.location.href = "blocker.html";
-      } else {
-        document.getElementById('msg').innerText = "Invalid credentials!";
-      }
-    }
-  </script>
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Focus Blocker</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #141e30, #243b55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  margin: 0;
+  padding: 20px;
+}
+
+.login-box {
+  background: white;
+  padding: 30px;
+  border-radius: 18px;
+  width: 100%;
+  max-width: 370px;
+  text-align: center;
+}
+
+h1 {
+  color: #243b55;
+  font-size: 27px;
+}
+
+p {
+  color: #666;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  background: #243b55;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+}
+
+#message {
+  color: green;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h1>🎓 Student Focus Blocker</h1>
+
+<p>Stay Focused. Stay Safe. Build Your Future.</p>
+
+<h3>Student Login</h3>
+
+<form id="loginForm">
+
+<input type="text" id="student"
+placeholder="Enter Student Name" required>
+
+<input type="email" id="email"
+placeholder="Enter Email" required>
+
+<input type="password" id="password"
+placeholder="Enter Password" required>
+
+<button type="submit">Login</button>
+
+</form>
+
+<div id="message"></div>
+
+</div>
+
+<script>
+document.getElementById("loginForm")
+.addEventListener("submit", function(event) {
+event.preventDefault();
+
+let student = document.getElementById("student").value;
+
+document.getElementById("message").innerHTML =
+"Welcome " + student + "! Stay focused on your studies.";
+});
+</script>
+
 </body>
 </html>
