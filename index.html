@@ -54,4 +54,75 @@ button {
   color: white;
   border: none;
   border-radius: 8px;
+font-size: 16px;
+
+}
+
+#message {
+
+color: green;
+
+margin-top: 15px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="login-box">
+
+<h1> Student Focus Blocker</h1>
+
+<p>Stay Focused. Stay Safe. Build Your Future.</p>
+
+<h3>Student Login</h3>
+
+<form id="loginForm">
+
+<input type="text" id="student"
+
+placeholder="Enter Student Name"
+
+required>
+
+<input type="email" id="email"
+
+placeholder="Enter Email" required>
+
+<input type="password" id="password"
+
+placeholder="Enter Password" required>
+<button type="submit">Login</button>
+
+</form>
+
+<div id="message"></div>
+
+</div>
+
+<script>
+
+document.getElementById("loginForm")
+
+.addEventListener("submit",
+
+function (event) {
+
+event.preventDefault();
+
+let student =
+
+document.getElementById("student").val ue;
+
+document.getElementById("message").inn erHTML = "Welcome + student + "! Stay focused on your studies."; });
+
+</script>
+
+</body>
+
+</html>
+
   
